@@ -6,3 +6,39 @@ export const instance = axios.create({
     'x-auth-skip': true,
   },
 })
+
+export const decksAPI = {
+  fetchDecks() {
+    return instance.get<FetchDecksResponse>(`v2/decks`)
+  },
+}
+
+export type FetchDecksResponse = {
+  items: Deck[]
+  pagination: Pagination
+}
+
+export type Author = {
+  id: string
+  name: string
+}
+
+export type Deck = {
+  id: string
+  userId: string
+  name: string
+  isPrivate: boolean
+  cover: string | null
+  created: string
+  updated: string
+  cardsCount: number
+  isFavorite: boolean
+  author: Author
+}
+
+export type Pagination = {
+  currentPage: number
+  itemsPerPage: number
+  totalPages: number
+  totalItems: number
+}
